@@ -1,6 +1,3 @@
-# SublinkX 订阅模板 weblite（Clash 模板 WEBLite，Surge 模板 surge.conf，强制 UDP）
-# 用户 2026-12-24 提供；节点（SublinkX 已选，顺序）：VPS-SSR, VPS-HK, Web-HK, Web-blog, Web-sock, Web-WS, HK-Lite, HK-LiteV6, HKG
-# 用户表示基本不改动，后续修改只按 ZOO 意见进行。proxies 由 SublinkX 注入。
 port: 7890
 socks-port: 7891
 allow-lan: true
@@ -9,6 +6,10 @@ log-level: info
 external-controller: :9090
 dns:
   enabled: true
+  ipv6: false
+  nameserver-policy:
+    '+.okx.com': ['https://dns.google/dns-query', 'https://1.1.1.1/dns-query']
+    '+.perplexity.ai': ['https://dns.google/dns-query', 'https://1.1.1.1/dns-query']
   nameserver:
     - 119.29.29.29
     - 223.5.5.5
@@ -27,61 +28,94 @@ proxies: ~
 proxy-groups:
   - name: VIP节点选择
     type: select
-    proxies: [DIRECT]
+    proxies:
+      - DIRECT
   - name: 🚀 节点选择
     type: select
-    proxies: [DIRECT]
+    proxies:
+      - DIRECT
   - name: 📹 油管视频
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
   - name: Netflix
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
   - name: Disney
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
   - name: HBO
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
   - name: Prime
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
   - name: Game
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
   - name: 🌏 国内媒体
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
   - name: 🌍 国外媒体
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
   - name: Ⓜ️ 微软云盘
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
   - name: 🍎 苹果服务
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
   - name: 🎮 游戏平台
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
   - name: 🎯 全球直连
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
   - name: 🛑 广告拦截
     type: select
-    proxies: [REJECT, DIRECT]
+    proxies:
+      - REJECT
+      - DIRECT
   - name: 🍃 应用净化
     type: select
-    proxies: [REJECT, DIRECT]
+    proxies:
+      - REJECT
+      - DIRECT
   - name: 🐟 漏网之鱼
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
 
 rules:
   # 只有AAAA解析的站点，强制进代理走fake-ip（2026-12-25）
   - DOMAIN-SUFFIX,okx.com,🚀 节点选择
   - DOMAIN-SUFFIX,perplexity.ai,🚀 节点选择
   - RULE-SET,LocalAreaNetwork,🎯 全球直连
+
   # SSH 及服务器端口
   - DST-PORT,22,🎯 全球直连
   - DST-PORT,8443,🎯 全球直连
@@ -94,32 +128,41 @@ rules:
   - DST-PORT,1022,🎯 全球直连
   - DST-PORT,5201,🎯 全球直连
   - DST-PORT,2222,🎯 全球直连
+  - DST-PORT,123,🎯 全球直连
+
   # ZeroTier 直连
   - DST-PORT,9993,🎯 全球直连
   - SRC-PORT,9993,🎯 全球直连
+
   # IP 检测网站直连
   - DOMAIN-SUFFIX,test-ipv6.com,🎯 全球直连
   - DOMAIN-SUFFIX,ipify.org,🎯 全球直连
+
   # 局域网直连
   - IP-CIDR,192.168.10.0/24,🎯 全球直连,no-resolve
   - IP-CIDR,192.168.31.0/24,🎯 全球直连,no-resolve
+
   # 远程桌面及 VIP 网络
   - DST-PORT,3389,VIP节点选择
   - SRC-IP-CIDR,192.168.8.0/24,VIP节点选择
+
   # NAS 直连
   - SRC-IP-CIDR,192.168.31.10/32,🎯 全球直连
+
   # STUN 恢复正常分流
   # - DST-PORT,3478,🚀 节点选择
+
   # VPS 直连
   - IP-CIDR,104.224.159.42/32,🎯 全球直连,no-resolve
+
   # 自有域名直连
-  - DOMAIN-SUFFIX,yunpeng.fun,📹 油管视频
   - DOMAIN,www.xxs.gov.cn,🎯 全球直连
+  - DOMAIN-SUFFIX,yunpeng.fun,📹 油管视频
   - DOMAIN-SUFFIX,199182.xyz,📹 油管视频
   - DOMAIN,vps.199177.xyz,🎯 全球直连
   - DOMAIN-SUFFIX,199177.xyz,📹 油管视频
   - DOMAIN-SUFFIX,zhaoyun.de,📹 油管视频
-  - DOMAIN,www.xxs.gov.cn,🎯 全球直连
+
   - DOMAIN-KEYWORD,sogou,🛑 广告拦截
   - DOMAIN-KEYWORD,sginput,🛑 广告拦截
   - DOMAIN-KEYWORD,stripe,📹 油管视频
@@ -163,34 +206,220 @@ rules:
   - MATCH,🐟 漏网之鱼
 
 rule-providers:
-  LocalAreaNetwork: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list, path: ./providers/LocalAreaNetwork.txt}
-  UnBan: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list, path: ./providers/UnBan.txt}
-  BanAD: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/AdGuard/AdvertisingLite/AdvertisingLite.txt, path: ./providers/AdvertisingLite.txt}
-  BanmyAD: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/zooyun/SSR/refs/heads/master/Clash/BanmyAD.list, path: ./providers/BanmyAD.txt}
-  AI: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/viewer12/OverseasAI.list/main/rule/Clash/OverseasAI/OverseasAI.list, path: ./providers/OverseasAI.txt}
-  OpenAI: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list, path: ./providers/OpenAI.list}
-  GoogleFCM: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list, path: ./providers/GoogleFCM.txt}
-  GoogleCN: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/GoogleCN.list, path: ./providers/GoogleCN.txt}
-  SteamCN: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list, path: ./providers/SteamCN.txt}
-  Bing: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Bing.list, path: ./providers/Bing.txt}
-  OneDrive: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/OneDrive.list, path: ./providers/OneDrive.txt}
-  Microsoft: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list, path: ./providers/Microsoft.txt}
-  Apple: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list, path: ./providers/Apple.txt}
-  Epic: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Epic.list, path: ./providers/Epic.txt}
-  Origin: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Origin.list, path: ./providers/Origin.txt}
-  Sony: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Sony.list, path: ./providers/Sony.txt}
-  Steam: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Steam.list, path: ./providers/Steam.txt}
-  Nintendo: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Nintendo.list, path: ./providers/Nintendo.txt}
-  YouTube: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.list, path: ./providers/YouTube.txt}
-  HBO: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HBO/HBO.list, path: ./providers/HBO.txt}
-  Prime: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/zooyun/SSR/refs/heads/master/Clash/Ruleset/Amazon.list, path: ./providers/Prime.txt}
-  Disney: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/zooyun/SSR/refs/heads/master/Clash/Ruleset/DisneyPlus.list, path: ./providers/Disney.txt}
-  Netflix: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Netflix/Netflix.list, path: ./providers/Netflix.txt}
-  BilibiliHMT: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list, path: ./providers/BilibiliHMT.txt}
-  Bilibili: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bilibili.list, path: ./providers/Bilibili.txt}
-  ChinaMedia: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaMedia.list, path: ./providers/ChinaMedia.txt}
-  ProxyMedia: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/ProxyMedia.list, path: ./providers/ProxyMedia.txt}
-  ProxyGFWlist: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/ProxyGFWlist.list, path: ./providers/ProxyGFWlist.txt}
-  ChinaDomain: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/ChinaDomain.list, path: ./providers/ChinaDomain.txt}
-  ChinaCompanyIp: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list, path: ./providers/ChinaCompanyIp.txt}
-  Download: {type: http, behavior: classical, format: text, interval: 86400, url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Download.list, path: ./providers/Download.txt}
+  LocalAreaNetwork:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list
+    format: text
+    path: ./providers/LocalAreaNetwork.txt
+    interval: 86400
+  UnBan:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list
+    format: text
+    path: ./providers/UnBan.txt
+    interval: 86400
+  BanAD:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/AdGuard/AdvertisingLite/AdvertisingLite.txt
+    format: text
+    path: ./providers/AdvertisingLite.txt
+    interval: 86400
+  BanmyAD:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/zooyun/SSR/refs/heads/master/Clash/BanmyAD.list
+    format: text
+    path: ./providers/BanmyAD.txt
+    interval: 86400
+  AI:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/viewer12/OverseasAI.list/main/rule/Clash/OverseasAI/OverseasAI.list
+    format: text
+    path: ./providers/OverseasAI.txt
+    interval: 86400
+  OpenAI:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list
+    path: ./providers/OpenAI.list
+  GoogleFCM:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list
+    format: text
+    path: ./providers/GoogleFCM.txt
+    interval: 86400
+  GoogleCN:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/GoogleCN.list
+    format: text
+    path: ./providers/GoogleCN.txt
+    interval: 86400
+  SteamCN:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list
+    format: text
+    path: ./providers/SteamCN.txt
+    interval: 86400
+  Bing:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Bing.list
+    format: text
+    path: ./providers/Bing.txt
+    interval: 86400
+  OneDrive:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/OneDrive.list
+    format: text
+    path: ./providers/OneDrive.txt
+    interval: 86400
+  Microsoft:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list
+    format: text
+    path: ./providers/Microsoft.txt
+    interval: 86400
+  Apple:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list
+    format: text
+    path: ./providers/Apple.txt
+    interval: 86400
+  Epic:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Epic.list
+    format: text
+    path: ./providers/Epic.txt
+    interval: 86400
+  Origin:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Origin.list
+    format: text
+    path: ./providers/Origin.txt
+    interval: 86400
+  Sony:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Sony.list
+    format: text
+    path: ./providers/Sony.txt
+    interval: 86400
+  Steam:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Steam.list
+    format: text
+    path: ./providers/Steam.txt
+    interval: 86400
+  Nintendo:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Nintendo.list
+    format: text
+    path: ./providers/Nintendo.txt
+    interval: 86400
+  YouTube:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.list
+    format: text
+    path: ./providers/YouTube.txt
+    interval: 86400
+  HBO:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HBO/HBO.list
+    format: text
+    path: ./providers/HBO.txt
+    interval: 86400
+  Prime:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/zooyun/SSR/refs/heads/master/Clash/Ruleset/Amazon.list
+    format: text
+    path: ./providers/Prime.txt
+    interval: 86400
+  Disney:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/zooyun/SSR/refs/heads/master/Clash/Ruleset/DisneyPlus.list
+    format: text
+    path: ./providers/DisneyPlus.txt
+    interval: 86400
+  Netflix:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Netflix/Netflix.list
+    format: text
+    path: ./providers/Netflix.txt
+    interval: 86400
+  BilibiliHMT:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list
+    format: text
+    path: ./providers/BilibiliHMT.txt
+    interval: 86400
+  Bilibili:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bilibili.list
+    format: text
+    path: ./providers/Bilibili.txt
+    interval: 86400
+  ChinaMedia:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaMedia.list
+    format: text
+    path: ./providers/ChinaMedia.txt
+    interval: 86400
+  ProxyMedia:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/ProxyMedia.list
+    format: text
+    path: ./providers/ProxyMedia.txt
+    interval: 86400
+  ProxyGFWlist:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/ProxyGFWlist.list
+    format: text
+    path: ./providers/ProxyGFWlist.txt
+    interval: 86400
+  ChinaDomain:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/ChinaDomain.list
+    format: text
+    path: ./providers/ChinaDomain.txt
+    interval: 86400
+  ChinaCompanyIp:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list
+    format: text
+    path: ./providers/ChinaCompanyIp.txt
+    interval: 86400
+  Download:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Download.list
+    format: text
+    path: ./providers/Download.txt
+    interval: 86400
