@@ -114,6 +114,7 @@ rules:
   # 只有AAAA解析的站点，强制进代理走fake-ip（2026-12-25）
   - DOMAIN-SUFFIX,okx.com,🚀 节点选择
   - DOMAIN-SUFFIX,perplexity.ai,🚀 节点选择
+  - DOMAIN-SUFFIX,tailscale.com,DIRECT
   - RULE-SET,LocalAreaNetwork,🎯 全球直连
 
   # SSH 及服务器端口
