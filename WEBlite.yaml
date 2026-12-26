@@ -119,6 +119,7 @@ rules:
   - DOMAIN-KEYWORD,binance,Netflix
   - DOMAIN-SUFFIX,plasma.to,🚀 节点选择
   - DOMAIN-SUFFIX,plasma-one.tech,🚀 节点选择
+  - DOMAIN-SUFFIX,neverless.com,🚀 节点选择
   - RULE-SET,LocalAreaNetwork,🎯 全球直连
 
   # SSH 及服务器端口
