@@ -185,6 +185,7 @@ rules:
   - RULE-SET,UnBan,🎯 全球直连
   - RULE-SET,BanAD,🛑 广告拦截
   - RULE-SET,BanmyAD,🛑 广告拦截
+  - RULE-SET,AWAvenue,🛑 广告拦截
   - RULE-SET,AI,🚀 节点选择
   - RULE-SET,OpenAI,🚀 节点选择
   - DOMAIN-KEYWORD,habbyservice,Game
@@ -239,6 +240,13 @@ rule-providers:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list
     format: text
     path: ./providers/BanAD.txt
+    interval: 86400
+  AWAvenue:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash-Only.Ads.yaml
+    format: yaml
+    path: ./providers/AWAvenue.yaml
     interval: 86400
   BanmyAD:
     type: http
