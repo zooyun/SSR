@@ -74,7 +74,7 @@ proxy-groups:
     proxies:
       - DIRECT
       - 🚀 节点选择
-  - name: Ⓜ️ 微软云盘
+  - name: Ⓜ️ 微软服务
     type: select
     proxies:
       - DIRECT
@@ -202,9 +202,9 @@ rules:
   - RULE-SET,GoogleFCM,🚀 节点选择
   - RULE-SET,GoogleCN,🚀 节点选择
   - RULE-SET,SteamCN,🎯 全球直连
-  - RULE-SET,Bing,🚀 节点选择
-  - RULE-SET,OneDrive,Ⓜ️ 微软云盘
-  - RULE-SET,Microsoft,🚀 节点选择
+  - RULE-SET,Bing,Ⓜ️ 微软服务
+  - RULE-SET,OneDrive,Ⓜ️ 微软服务
+  - RULE-SET,Microsoft,Ⓜ️ 微软服务
   - RULE-SET,Apple,🍎 苹果服务
   - RULE-SET,YouTube,📹 油管视频
   - RULE-SET,BilibiliHMT,🎯 全球直连
